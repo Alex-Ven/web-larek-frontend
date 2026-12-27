@@ -59,6 +59,4 @@ export interface IAppState {
 	basket: IBasketProduct[];
 	preview: string | null;
 	order: IOrder | null;
-	orderResponse: IOrderResult | null;
-	loading: boolean;
 }
