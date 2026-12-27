@@ -11,10 +11,15 @@ import { Basket } from './components/common/Basket';
 import { Order } from './components/Order';
 import { Success } from './components/common/Success';
 import { IContactsForm, IDeliveryForm, IOrderForm } from './types';
+import { Loader } from './components/common/Loader';
 
 //Константы
 const events = new EventEmitter();
 const api = new LarekApi(CDN_URL, API_URL);
+
+// Loader
+const loader = new Loader();
+loader.show();
 
 // Шаблоны
 const cardCatalogTemplate = ensureElement<HTMLTemplateElement>('#card-catalog'),
@@ -46,9 +51,16 @@ const basket = new Basket(cloneTemplate(basketTemplate), events),
 api
 	.getProductItems()
 	.then(appData.setCatalog.bind(appData))
-	.catch((err) => {
-		console.log(err);
-	});
+	.catch((error: unknown) => {
+		console.error('Не удалось загрузить каталог товаров:', error);
+		page.catalog = [
+			createElement<HTMLParagraphElement>('p', {
+				textContent:
+					'Не удалось загрузить каталог товаров. Попробуйте обновить страницу.',
+			}),
+		];
+	})
+	.finally(() => loader.hide());
 
 // Мониторинг всех событий  для отладки
 events.onAll(({ eventName, data }) => {
@@ -57,18 +69,20 @@ events.onAll(({ eventName, data }) => {
 
 // Изменение элементов каталога
 events.on<CatalogChangeEvent>('items:changed', () => {
-	page.catalog = appData.catalog.map((item) => {
+	const cards = appData.catalog.map((item) => {
 		const card = new Card(cloneTemplate(cardCatalogTemplate), {
 			onClick: () => events.emit('card:select', item),
 		});
 
-		return card.render({
-			category: item.category,
-			title: item.title,
-			image: item.image,
-			price: item.price,
-		});
+		return card.render(item);
 	});
+	page.catalog = cards.length
+		? cards
+		: [
+				createElement<HTMLParagraphElement>('p', {
+					textContent: 'Каталог пока пуст.',
+				}),
+		  ];
 });
 
 // Открытие попапа карточки каталога
@@ -89,12 +103,7 @@ events.on('preview:changed', (item: ICard) => {
 
 	modal.render({
 		content: card.render({
-			//id: item.id,
-			title: item.title,
-			image: item.image,
-			category: item.category,
-			description: item.description,
-			price: item.price,
+			...item,
 			buttonTitle: appData.basket.includes(item)
 				? 'Удалить из корзины'
 				: 'В корзину',
@@ -132,7 +141,6 @@ events.on('basket:open', () => {
 // Добавление товара в корзину
 events.on('product:add', (item: ICard) => {
 	appData.addToBasket(item);
-	//modal.close();
 });
 
 // Удаление товара из корзины
@@ -164,10 +172,11 @@ events.on('basket:changed', (items: ICard[]) => {
 });
 
 events.on('order:open', () => {
+
 	appData.order.items = appData.basket.map((item) => item.id);
 	modal.render({
 		content: order.render({
-			payment: '',
+			payment: appData.order.payment,
 			address: '',
 			valid: false,
 			errors: [],

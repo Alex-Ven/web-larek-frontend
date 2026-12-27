@@ -15,9 +15,8 @@ export interface CatalogChangeEvent {
 export class AppState extends Model<IAppState> {
 	basket: IBasketProduct[] = [];
 	catalog: ICatalogProduct[];
-	loading: boolean;
 	order: IOrder = {
-		payment: '',
+		payment: 'card',
 		address: '',
 		email: '',
 		phone: '',

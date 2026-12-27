@@ -33,14 +33,18 @@ export class Order extends Form<IDeliveryForm & IContactsForm> {
 			value;
 	}
 
+	set payment(value: string) {
+		this._payment.forEach((button) =>
+			this.toggleClass(button, 'button_alt-active', button.name === value)
+		);
+	}
+
 	set valid(value: boolean) {
 		this._submit.disabled = !value;
 	}
 
 	selected(name: string) {
-		this._payment.forEach((button) =>
-			this.toggleClass(button, 'button_alt-active', button.name === name)
-		);
+		this.payment = name;
 		this.events.emit('order.payment:change', { name });
 	}
 }
