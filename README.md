@@ -113,8 +113,6 @@ interface IAppState {
 	basket: IBasketProduct[];
 	preview: string | null;
 	order: IOrder | null;
-	orderResponse: IOrderResult | null;
-	loading: boolean;
 }
 ```
 
@@ -180,7 +178,6 @@ interface IAppState {
 - basket: IBasketProduct[] - массив товаров в корзине,
 - _preview: string | null - id карточки выбранной для просмотра в модальном окне,
 - order: IOrder | null - данные оформляемого заказа,
-- loading: boolean - указывает состояние загрузки данных;
 - formErrors: FormErrors - объект с ошибками валидации форм.
 
 
@@ -232,7 +229,7 @@ _closeButton: HTMLButtonElement - HTML кнопка для закрытия мо
  - _category?: `Record<string, string>` - категория карточки товара
 - _price: HTMLElement - цена товара
 - _button?: HTMLButtonElement - кнопка добавления
- - _buttonTitle: string - текст кнопки
+ - buttonTitle: string - текст кнопки
 
  - constructor - принимает имя блока строка, указывающая на имя блока (класс CSS) для элементов карточки товара, HTML элемент, в который будет встроен компонент карточки товара, и объект событий для обработки действий пользователя, содержащий действие для кнопки карточки товара (например, обработчик события клика).
 

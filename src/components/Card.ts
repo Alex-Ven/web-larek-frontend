@@ -12,7 +12,7 @@ export interface ICard extends IProductItem {
 	buttonTitle?: string;
 }
 
-export class Card<T> extends Component<ICard> {
+export class Card extends Component<ICard> {
   protected _title: HTMLElement;
   protected _image?: HTMLImageElement;
   protected _category?: HTMLElement;
@@ -20,8 +20,6 @@ export class Card<T> extends Component<ICard> {
   protected _price: HTMLElement;
   protected _button?: HTMLButtonElement;
   protected _basketCardIndex?: HTMLElement;
-  protected _buttonTitle?: HTMLButtonElement;
-  
 
   private categoryKey: Record<string, string> = {
     'хард-скил': '_hard',
@@ -34,8 +32,9 @@ export class Card<T> extends Component<ICard> {
   constructor(container: HTMLElement, action?: ICardAction) {
     super(container);
     this._title = ensureElement<HTMLElement>(`.card__title`, container);
-    this._image = container.querySelector('.card__image');
     this._price = ensureElement<HTMLElement>(`.card__price`, container);
+
+    this._image = container.querySelector('.card__image');
     this._category = container.querySelector(`.card__category`);
     this._description = container.querySelector(`.card__text`);
     this._button = container.querySelector(`.card__button`);
