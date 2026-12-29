@@ -29,7 +29,7 @@
     "typescript": "^5.0.4",
     "webpack": "^5.81.0",
     "webpack-cli": "^5.0.2",
-    "webpack-dev-server": "^4.13.3"
+    "webpack-dev-server": "^5.2.7"
   },
   "description": "My webpack project",
   "scripts": {
@@ -42,5 +42,11 @@
     "lint:fix": "npm run lint -- --fix",
     "format": "prettier ./src --write",
     "deploy": "gh-pages -d dist"
+  },
+  "overrides": {
+    "sockjs": {
+      "uuid": "^11.1.1",
+      "websocket-driver": "^0.8.3"
+    }
   }
 }
